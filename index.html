@@ -166,7 +166,7 @@ h1{margin:8px 0 0;font-family:'Inter Tight',sans-serif;font-weight:900;font-size
 <div style="padding:0 20px">
 <p class="kicker">Top secret · Joyeux Noël</p>
 <h1>Tu as tiré <span class="grad">Stef</span>.</h1>
-<p class="lead opt">Voici sa liste de Noël. Fais tourner, touche un cadeau pour le découvrir.</p>
+<p class="lead">Voici sa liste de Noël.</p>
 </div>
 <div id="stage">
 <div class="rays" aria-hidden="true"></div>
@@ -216,9 +216,9 @@ h1{margin:8px 0 0;font-family:'Inter Tight',sans-serif;font-weight:900;font-size
 const RED = '#C8102E', GOLD = '#FFC94D';
 const ITEMS = [
   { num: '01', badge: 'Coup de cœur', title: 'Établi pliant avec serre-joints et multiprise', meta: 'Amazon.fr', desc: 'Un plan de travail qui se replie, des serre-joints rapides et une multiprise intégrée : l’atelier partout.', src: 'img/etabli.webp', bg: '#FFFFFF', pad: '22px', rib: RED, url: 'https://www.amazon.fr/dp/B0HGG7SWSF?th=1', note: '' },
-  { num: '02', badge: 'Émotion garantie', title: 'Journal « Papa, raconte-moi ton histoire »', meta: 'Unik Journal', desc: 'Plus de 100 questions pour raconter sa vie, ses souvenirs et ses conseils. Marque-page personnalisable offert.', src: 'img/journal.webp', bg: '#EDEDED', pad: '16px', rib: RED, url: 'https://unikjournal.com/fr-eu/products/journal-guide-papa-raconte-moi-ton-histoire', note: '' },
-  { num: '03', badge: 'Livre', title: 'Les tueurs du Brabant : la filière française', meta: 'Jean-Pierre Adam · Éditions Racine', desc: 'Le nouveau livre de l’ancien commissaire de la PJ fédérale sur la piste française.', src: 'img/brabant.webp', bg: '#2A0E14', pad: '20px 40px', rib: GOLD, url: 'https://www.amazon.fr/dp/2390254039', note: '' },
-  { num: '04', badge: 'Tome 2 uniquement', title: 'Dutroux : falsifications, protections et trahisons — Tome 2', meta: 'Aimé Bille · ancien enquêteur de la gendarmerie', desc: 'Au cœur des institutions de l’État belge, une enquête fondée sur des archives judiciaires.', src: 'img/dutroux.webp', bg: '#0E1A2B', pad: '20px 40px', rib: RED, url: 'https://www.amazon.fr/dp/B0HJ6LNPKB', note: 'Bien le TOME 2 : j’ai déjà le tome 1.' },
+  { num: '02', badge: 'Livre', title: 'Les tueurs du Brabant : la filière française', meta: 'Jean-Pierre Adam · Éditions Racine', desc: 'Le nouveau livre de l’ancien commissaire de la PJ fédérale sur la piste française.', src: 'img/brabant.webp', bg: '#2A0E14', pad: '20px 40px', rib: GOLD, url: 'https://www.amazon.fr/dp/2390254039', note: '' },
+  { num: '03', badge: 'Tome 2 uniquement', title: 'Dutroux : falsifications, protections et trahisons — Tome 2', meta: 'Aimé Bille · ancien enquêteur de la gendarmerie', desc: 'Au cœur des institutions de l’État belge, une enquête fondée sur des archives judiciaires.', src: 'img/dutroux.webp', bg: '#0E1A2B', pad: '20px 40px', rib: RED, url: 'https://www.amazon.fr/dp/B0HJ6LNPKB', note: 'Bien le TOME 2 : j’ai déjà le tome 1.' },
+  { num: '04', badge: 'Livre', title: 'Les cahiers d’un commissaire — Les coulisses de l’affaire Dutroux', meta: 'Serge Kalisz & Patrick Moriau · Éditions Luc Pire', desc: 'Les carnets d’un commissaire sur les coulisses de l’enquête Dutroux.', src: 'img/cahiers.webp', bg: '#E9E2D6', pad: '20px 40px', rib: RED, url: 'https://amzn.eu/d/0cjq2tLb', note: '' },
   { num: '05', badge: 'Abonnement 1 an', title: 'Abonnement Geneanet Premium d’un an', meta: '', desc: 'Un an de Premium pour aller plus loin dans ma généalogie : recherches plus précises, indices, sauvegarde de l’arbre.', src: 'img/geneanet.svg', bg: '#0E2A22', pad: '0', rib: GOLD, url: 'https://www.geneanet.org/premium/', note: '' }
 ];
 const CARDS = [
@@ -229,11 +229,11 @@ const CARDS = [
 const RING = [
   { src: ITEMS[0].src, bg: '#FFFFFF', fit: 'contain', pad: '12px', slide: 0, rib: RED, label: ITEMS[0].title },
   { src: CARDS[0].src, bg: '#F3EDE6', fit: 'contain', pad: '10px', slide: 5, rib: RED, label: 'Carte cadeau Zalando' },
-  { src: ITEMS[1].src, bg: '#EDEDED', fit: 'cover', pad: '0', slide: 1, rib: RED, label: ITEMS[1].title },
+  { src: ITEMS[1].src, bg: '#D63A2F', fit: 'cover', pad: '0', slide: 1, rib: GOLD, label: ITEMS[1].title },
   { src: CARDS[1].src, bg: '#E9E4DD', fit: 'cover', pad: '0', slide: 5, rib: RED, label: 'Carte cadeau IKEA' },
-  { src: ITEMS[2].src, bg: '#D63A2F', fit: 'cover', pad: '0', slide: 2, rib: GOLD, label: ITEMS[2].title },
+  { src: ITEMS[2].src, bg: '#FFFFFF', fit: 'cover', pad: '0', slide: 2, rib: RED, label: 'Dutroux — Tome 2 (Aimé Bille)' },
   { src: CARDS[2].src, bg: '#18402F', fit: 'contain', pad: '8px', slide: 5, rib: RED, label: 'Carte cadeau Amazon' },
-  { src: ITEMS[3].src, bg: '#FFFFFF', fit: 'cover', pad: '0', slide: 3, rib: RED, label: 'Dutroux — Tome 2 (Aimé Bille)' },
+  { src: ITEMS[3].src, bg: '#E9E2D6', fit: 'cover', pad: '0', slide: 3, rib: RED, label: 'Les cahiers d’un commissaire' },
   { src: ITEMS[4].src, bg: '#0E2A22', fit: 'cover', pad: '0', slide: 4, rib: GOLD, label: 'Geneanet Premium — 1 an' }
 ];
 const NS = ITEMS.length + 1;
