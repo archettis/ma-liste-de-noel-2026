@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+<rect width="600" height="750" fill="#0E2A22"/>
+<circle cx="300" cy="330" r="250" fill="#14382D"/>
+<g stroke="#FFC94D" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M300 520 V450 M300 450 H180 V380 M300 450 H420 V380"/>
+<path d="M180 380 V340 M180 340 H120 V280 M180 340 H240 V280"/>
+<path d="M420 380 V340 M420 340 H360 V280 M420 340 H480 V280"/>
+</g>
+<g fill="#F5F5F7" stroke="#FFC94D" stroke-width="5">
+<circle cx="300" cy="540" r="34"/>
+<circle cx="180" cy="380" r="28"/>
+<circle cx="420" cy="380" r="28"/>
+<circle cx="120" cy="262" r="22"/>
+<circle cx="240" cy="262" r="22"/>
+<circle cx="360" cy="262" r="22"/>
+<circle cx="480" cy="262" r="22"/>
+</g>
+<text x="300" y="130" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#F5F5F7">Geneanet</text>
+<text x="300" y="185" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFC94D" letter-spacing="6">PREMIUM · 1 AN</text>
+<text x="300" y="660" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#B8D4C8">Pour remonter encore plus loin</text>
+</svg>

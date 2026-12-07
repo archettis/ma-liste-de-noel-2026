@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05060A">
+<title>Tu as tiré Stef ? Voici sa liste de Noël</title>
+<meta name="description" content="Top secret : la liste de Noël de Stef, pour la personne qui l'a tiré au sort.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tu as tiré Stef ? Voici sa liste de Noël">
+<meta property="og:description" content="Top secret · réservé à la personne qui l'a tiré au sort.">
+<meta property="og:image" content="https://archettis.github.io/ma-liste-de-noel-2026/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://archettis.github.io/ma-liste-de-noel-2026/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='9' width='18' height='12' rx='2' fill='%23E0143C'/%3E%3Crect x='2' y='6' width='20' height='4' rx='1' fill='%23F0234A'/%3E%3Crect x='10.5' y='6' width='3' height='15' fill='%23FFC94D'/%3E%3Cpath d='M12 6C9 1 5 3 7.5 6M12 6c3-5 7-3 4.5 0' stroke='%23FFC94D' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05060A;overscroll-behavior:none}
+body{color:#F5F5F7;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:#FFFFFF}
+button{font-family:inherit}
+#app{position:relative;overflow:hidden;width:100%;height:100vh;height:100dvh;min-height:560px;user-select:none;-webkit-user-select:none}
+.orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;width:420px;height:420px;border-radius:50%}
+.orb.r{top:-160px;left:-140px;background:#E0143C;opacity:.38;filter:blur(110px);animation:orb 14s ease-in-out infinite}
+.orb.g{bottom:-160px;right:-160px;background:#0F8A5F;opacity:.35;filter:blur(120px);animation:orb 18s -5s ease-in-out infinite}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;max-width:520px;margin:0 auto;transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .7s}
+#home{z-index:2;padding:40px 0 22px}
+#detail{z-index:3;background:#05060A;transform:translateX(100%);opacity:0;pointer-events:none}
+.is-detail #home{transform:scale(.9);opacity:0;pointer-events:none}
+.is-detail #detail{transform:none;opacity:1;pointer-events:auto}
+.garland{position:absolute;top:0;left:0;width:100%;height:44px;pointer-events:none}
+.garland circle{animation:twinkle 1.6s ease-in-out infinite}
+.holly{position:absolute;top:38px;right:-6px;transform-origin:90% 10%;--r:4deg;animation:swing 5s ease-in-out infinite;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 20px}
+.brand{margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:15px}
+.brand span{color:#FFC94D}
+.chip{margin:0;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:#00E09E;box-shadow:0 0 10px #00E09E;animation:live 1.6s infinite}
+.kicker{margin:20px 0 0;color:#FFD98A;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;animation:up .8s .1s both}
+h1{margin:8px 0 0;font-family:'Inter Tight',sans-serif;font-weight:900;font-size:clamp(46px,14vw,64px);line-height:.9;letter-spacing:-.055em;animation:up .9s .2s both}
+.grad{display:inline-block;padding:0 .1em 0 .02em;margin:0 -.08em 0 -.02em;background:linear-gradient(90deg,#FF2D55,#FFC94D,#00E09E,#FF2D55);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite}
+.lead{margin:12px 0 0;font-size:16px;line-height:1.45;color:#A1A1AA;animation:up .9s .3s both}
+#stage{position:relative;flex:1 1 0;min-height:250px;perspective:900px;touch-action:none;cursor:grab;animation:up 1.1s .4s both}
+.rays{position:absolute;left:50%;top:50%;width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;background:repeating-conic-gradient(rgba(255,201,77,.12) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);animation:spinb 50s linear infinite;pointer-events:none}
+.star{position:absolute;left:50%;top:max(0px,calc(50% - 160px));margin-left:-23px;animation:star 2.4s ease-in-out infinite;pointer-events:none}
+.floor{position:absolute;left:50%;bottom:6%;width:300px;height:50px;margin-left:-150px;border-radius:50%;background:rgba(224,20,60,.45);filter:blur(30px);pointer-events:none}
+#ring{position:absolute;left:50%;top:50%;width:130px;height:170px;margin:-75px 0 0 -65px;transform-style:preserve-3d;transform:rotateX(-8deg)}
+.tile{position:absolute;inset:0;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55);cursor:pointer}
+.tile img{display:block;width:100%;height:100%;pointer-events:none}
+.tile .rv{position:absolute;top:0;bottom:0;right:20px;width:8px;opacity:.92}
+.tile .rh{position:absolute;left:0;right:0;bottom:30px;height:8px;opacity:.92}
+.tile svg{position:absolute;right:8px;bottom:30px}
+.front{margin:0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:19px;line-height:1.15;letter-spacing:-.3px;padding:0 20px}
+.hint{margin:4px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#A1A1AA}
+.hint svg{animation:hint 1.8s ease-in-out infinite}
+.bottom{position:relative;padding:14px 20px 0}
+.snow{position:absolute;left:0;right:0;pointer-events:none}
+.btn-gold{position:relative;width:100%;min-height:58px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:18px;border:0;background:linear-gradient(135deg,#FFD46A,#FFB020);color:#1A1204;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 10px 40px rgba(255,201,77,.35)}
+.tap{transition:transform .15s}.tap:active{transform:scale(.95)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#FFFFFF;font-weight:600;font-size:14px;cursor:pointer}
+.counter{margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+#viewport{position:relative;flex:1 1 0;min-height:0;overflow:hidden;touch-action:pan-y}
+#track{display:flex;width:600%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide{position:relative;width:16.6667%;height:100%;padding:4px 20px 8px;display:flex;flex-direction:column;gap:12px;transition:transform .6s,opacity .6s;transform:scale(.9);opacity:.35}
+.slide.on{transform:none;opacity:1}
+.photo{position:relative;flex:1 1 0;min-height:140px;display:block;border-radius:28px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.45);transition:box-shadow .4s}
+.photo.picked{box-shadow:0 0 0 3px #FFC94D,0 0 60px rgba(255,201,77,.55)}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;animation:floaty 5s ease-in-out infinite}
+.rib-v{position:absolute;top:0;bottom:0;left:18%;width:12px;opacity:.9}
+.rib-h{position:absolute;left:0;right:0;top:18%;height:12px;opacity:.9}
+.bow{position:absolute;left:calc(18% - 23px);top:calc(18% - 24px)}
+.tag{position:absolute;top:0;right:16px;transform-origin:36px 0;--r:7deg;animation:swing 3.4s ease-in-out infinite}
+.badge{position:absolute;left:12px;bottom:12px;padding:6px 11px;border-radius:999px;background:rgba(5,6,10,.82);color:#FFFFFF;font-size:12px;font-weight:700}
+.slide h2{margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:24px;line-height:1.08;letter-spacing:-.6px}
+.meta{margin:6px 0 0;font-size:13px;font-weight:600;color:#FFC94D}
+.desc{margin:8px 0 0;font-size:14px;line-height:1.45;color:#B4B4BC;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note{margin:10px 0 0;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,201,77,.14);border:1px solid rgba(255,201,77,.55);color:#FFE3A3;font-weight:700;font-size:14px}
+.note svg{flex:none}
+.shop{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:#FFFFFF;color:#05060A;font-weight:700;font-size:16px;text-decoration:none}
+.planb{gap:8px}
+.planb .kick{margin:0;color:#00E09E;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+.planb h2{padding-right:60px;font-weight:900;font-size:28px;line-height:1;letter-spacing:-1px}
+.stocking{position:absolute;top:0;right:20px;transform-origin:25px 0;--r:6deg;animation:swing 4s ease-in-out infinite}
+.line{position:relative;flex:none;height:150px;margin-top:4px}
+.hang{position:absolute;width:31%;transform-origin:50% 0;animation:swing 4s ease-in-out infinite}
+.hang .pin{display:block;width:10px;height:20px;margin:0 auto -8px;border-radius:3px;background:#B07A3A;position:relative;z-index:1}
+.hang img{display:block;width:100%;aspect-ratio:1.586;object-fit:cover;border-radius:8px;box-shadow:0 12px 24px rgba(0,0,0,.55)}
+.gc{flex:1 1 0;min-height:48px;max-height:64px;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-decoration:none;color:#F5F5F7}
+.gc b{display:block;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:17px}
+.gc small{display:block;margin-top:1px;font-size:12px;color:#A1A1AA}
+.gc div{flex:1;min-width:0}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 20px 22px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.round{position:relative;width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .3s}
+#prev{border:1px solid rgba(255,255,255,.16);background:#1A1C24;color:#FFFFFF}
+#next{border:0;background:#FFC94D;color:#1A1204}
+#next.nudge{animation:nudge 1.2s ease-in-out infinite}
+.mid{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1}
+#dots{display:flex;gap:6px}
+#dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.28);transition:width .4s,background .4s;cursor:pointer}
+#dots button.on{width:24px;background:#FFC94D}
+.btn-red{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:linear-gradient(135deg,#E0143C,#8C0A26);color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer}
+#overlay{position:absolute;inset:0;z-index:40;background:rgba(3,4,8,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:none;justify-content:center}
+#overlay.open{display:flex}
+.ov-rays{position:absolute;left:50%;top:45%;width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;background:repeating-conic-gradient(rgba(255,201,77,.22) 0 5deg,transparent 5deg 15deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%);animation:spinb 24s linear infinite;opacity:.25;transition:opacity .8s}
+#overlay.rev .ov-rays{opacity:1}
+.sky{position:absolute;top:10px;left:50%;width:520px;height:90px;margin-left:-260px;pointer-events:none;z-index:2}
+.sky svg{position:absolute;left:0;top:0;animation:sleigh 5.5s linear infinite}
+.ov{position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;box-sizing:border-box}
+.ov.sh{gap:16px;padding:90px 24px 32px;text-align:center}
+.ov.sh .t{margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:24px;animation:blink .6s infinite}
+.ov .pic{position:relative;flex:1 1 0;min-height:140px;border-radius:28px;overflow:hidden}
+.ov.sh .pic{box-shadow:0 0 0 3px rgba(255,255,255,.25),0 30px 60px rgba(0,0,0,.6)}
+.ov .pic img{width:100%;height:100%;object-fit:contain}
+.ov.sh .sub{margin:0;font-size:16px;color:#A1A1AA;min-height:44px}
+.ov.rv{gap:12px;padding:84px 22px 24px}
+.ov.rv .home{position:absolute;top:20px;left:20px;z-index:3}
+.bells{display:flex;align-items:center;justify-content:center;gap:12px;animation:up .6s both}
+.bells p{margin:0;color:#FFC94D;font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:13px}
+.bell{transform-origin:50% 10%;animation:ring .5s ease-in-out infinite}
+.bell.b2{animation-delay:.25s}
+.ov.rv .pic{margin:6px 6px 8px;animation:land 1s cubic-bezier(.2,1.2,.3,1) both,glow 2s 1s ease-in-out infinite}
+.wt{animation:up .8s .5s both}
+.wt .title{margin:0;font-family:'Inter Tight',sans-serif;font-weight:900;font-size:28px;line-height:1.05;letter-spacing:-.8px}
+.order{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;background:linear-gradient(135deg,#FFD46A,#FFB020);color:#1A1204;font-weight:800;font-size:17px;text-decoration:none;animation:up .8s .7s both}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;animation:up .8s .8s both}
+.ghost{min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#FFFFFF;font-weight:600;font-size:15px;cursor:pointer}
+@media (max-height:740px){.opt{display:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,50px) scale(1.15)}}
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes up{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spinb{to{transform:rotate(360deg)}}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes land{0%{opacity:0;transform:scale(.2) rotate(-18deg);filter:blur(20px)}70%{transform:scale(1.05) rotate(2deg);filter:none}100%{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 3px #FFC94D,0 0 40px 6px rgba(255,201,77,.45)}50%{box-shadow:0 0 0 3px #FFC94D,0 0 90px 22px rgba(255,201,77,.75)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hint{0%,100%{transform:translateX(-10px);opacity:.4}50%{transform:translateX(10px);opacity:1}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes swing{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -1))}}
+@keyframes star{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px #FFC94D)}50%{transform:scale(1.15);filter:drop-shadow(0 0 20px #FFC94D)}}
+@keyframes ring{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
+@keyframes sleigh{from{transform:translate(-220px,50px)}to{transform:translate(640px,-20px)}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="orbs" aria-hidden="true"><div class="orb r"></div><div class="orb g"></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section id="home" class="screen">
+<svg class="garland" aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="xMidYMin meet"></svg>
+<svg class="holly" aria-hidden="true" width="96" height="84" viewBox="0 0 96 84"><path d="M96 14 L80 10 L76 20 L62 14 L60 26 L46 22 L48 34 L34 34 L42 44 L28 48 L40 56 L52 48 L58 40 L66 34 L76 28 L86 22 Z" fill="#1F6B45"/><path d="M96 30 L86 38 L90 48 L78 50 L80 62 L68 60 L66 72 L58 64 L50 74 L52 60 L62 52 L72 44 L84 36 Z" fill="#17583A"/><circle cx="84" cy="30" r="6" fill="#E0143C"/><circle cx="74" cy="36" r="6" fill="#C8102E"/><circle cx="86" cy="42" r="5.5" fill="#E0143C"/></svg>
+<div class="top">
+<p class="brand">Secret Santa <span>2026</span></p>
+<p class="chip" style="margin-right:56px"><span class="dot"></span><span class="jd">J-0</span></p>
+</div>
+<div style="padding:0 20px">
+<p class="kicker">Top secret · Joyeux Noël</p>
+<h1>Tu as tiré <span class="grad">Stef</span>.</h1>
+<p class="lead opt">Voici sa liste de Noël. Fais tourner, touche un cadeau pour le découvrir.</p>
+</div>
+<div id="stage">
+<div class="rays" aria-hidden="true"></div>
+<svg class="star" aria-hidden="true" width="46" height="46" viewBox="0 0 24 24"><path d="M12 1.8l3 6.8 7.3.7-5.5 4.9 1.6 7.2L12 17.6l-6.4 3.8 1.6-7.2L1.7 9.3 9 8.6z" fill="#FFC94D" stroke="#FFE7A8" stroke-width=".6"/></svg>
+<div class="floor" aria-hidden="true"></div>
+<div id="ring"></div>
+</div>
+<p class="front" id="frontLabel" aria-live="polite"></p>
+<p class="hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v2M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.6l1 1.1"/></svg>Glisse pour tourner · touche pour ouvrir</p>
+<div class="bottom">
+<svg class="snow" aria-hidden="true" style="bottom:-22px" width="100%" height="62" viewBox="0 0 390 62" preserveAspectRatio="none"><path d="M0 26 Q50 6 100 24 Q160 46 215 20 Q275 0 330 22 Q365 32 390 18 V62 H0Z" fill="#DDE6F0"/><path d="M0 42 Q70 26 140 44 Q220 60 300 38 Q350 28 390 40 V62 H0Z" fill="#FFFFFF"/></svg>
+<button class="btn-gold tap" type="button" data-act="spin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg>Choisir au hasard</button>
+</div>
+</section>
+
+<section id="detail" class="screen" aria-label="Détail des cadeaux">
+<svg class="garland" aria-hidden="true" viewBox="0 0 390 44" preserveAspectRatio="xMidYMin meet"></svg>
+<div class="top" style="padding:40px 20px 10px">
+<button class="back tap" type="button" data-act="home" aria-label="Retour au carrousel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Carrousel</button>
+<p class="counter" id="counter">01 / 05</p>
+<p class="chip"><span class="dot"></span><span class="jd">J-0</span></p>
+</div>
+<div id="viewport"><div id="track"></div></div>
+<div class="nav">
+<svg class="snow" aria-hidden="true" style="bottom:0" width="100%" height="56" viewBox="0 0 390 56" preserveAspectRatio="none"><path d="M0 24 Q50 6 100 22 Q160 42 215 18 Q275 0 330 20 Q365 30 390 16 V56 H0Z" fill="#DDE6F0"/><path d="M0 38 Q70 24 140 40 Q220 54 300 34 Q350 26 390 36 V56 H0Z" fill="#FFFFFF"/></svg>
+<button class="round tap" id="prev" type="button" aria-label="Cadeau précédent"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div class="mid">
+<div id="dots"></div>
+<button class="btn-red tap" type="button" data-act="spin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/></svg>Choisir au hasard</button>
+</div>
+<button class="round tap" id="next" type="button" aria-label="Cadeau suivant"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</section>
+
+<div id="overlay" role="dialog" aria-modal="true" aria-label="Tirage au sort">
+<div class="ov-rays" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true">
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none"><g fill="#FFC94D" opacity=".9"><circle cx="8" cy="42" r="1.6"/><circle cx="2" cy="47" r="1.1"/><circle cx="-6" cy="44" r="1.3"/><circle cx="-14" cy="50" r="1"/><circle cx="-22" cy="46" r="1.2"/></g><g fill="#C8A06A"><ellipse cx="150" cy="30" rx="14" ry="6"/><circle cx="166" cy="24" r="4.5"/><ellipse cx="112" cy="34" rx="14" ry="6"/><circle cx="128" cy="28" r="4.5"/></g><g stroke="#C8A06A" stroke-width="2" stroke-linecap="round"><path d="M142 34 l-4 8 M156 34 l4 8 M104 38 l-4 8 M118 38 l4 8"/><path d="M166 20 l-2 -8 M166 20 l5 -6 M128 24 l-2 -8 M128 24 l5 -6"/></g><circle cx="169" cy="24" r="1.8" fill="#FF2D55"/><path d="M64 34 Q110 28 160 26" stroke="#FFC94D" stroke-width="1"/><path d="M20 30 H60 Q66 30 64 40 H24 Q16 40 20 30Z" fill="#E0143C"/><path d="M14 46 H66 Q74 46 72 40 M24 40 V46 M56 40 V46" stroke="#FFC94D" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="24" r="7" fill="#E0143C"/><circle cx="40" cy="16" r="4" fill="#F4D7B5"/><path d="M35 14 H45 L42 6 Z" fill="#E0143C"/><circle cx="42" cy="6" r="1.5" fill="#FFFFFF"/></svg>
+</div>
+<div id="ovContent" class="ov"></div>
+</div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const RED = '#C8102E', GOLD = '#FFC94D';
+const ITEMS = [
+  { num: '01', badge: 'Coup de cœur', title: 'Établi pliant avec serre-joints et multiprise', meta: 'Amazon.fr', desc: 'Un plan de travail qui se replie, des serre-joints rapides et une multiprise intégrée : l’atelier partout.', src: 'img/etabli.webp', bg: '#FFFFFF', pad: '22px', rib: RED, url: 'https://www.amazon.fr/dp/B0HGG7SWSF?th=1', note: '' },
+  { num: '02', badge: 'Émotion garantie', title: 'Journal « Papa, raconte-moi ton histoire »', meta: 'Unik Journal', desc: 'Plus de 100 questions pour raconter sa vie, ses souvenirs et ses conseils. Marque-page personnalisable offert.', src: 'img/journal.webp', bg: '#EDEDED', pad: '16px', rib: RED, url: 'https://unikjournal.com/fr-eu/products/journal-guide-papa-raconte-moi-ton-histoire', note: '' },
+  { num: '03', badge: 'Livre', title: 'Les tueurs du Brabant : la filière française', meta: 'Jean-Pierre Adam · Éditions Racine', desc: 'Le nouveau livre de l’ancien commissaire de la PJ fédérale sur la piste française.', src: 'img/brabant.webp', bg: '#2A0E14', pad: '20px 40px', rib: GOLD, url: 'https://www.amazon.fr/dp/2390254039', note: '' },
+  { num: '04', badge: 'Tome 2 uniquement', title: 'Dutroux : falsifications, protections et trahisons — Tome 2', meta: 'Aimé Bille · ancien enquêteur de la gendarmerie', desc: 'Au cœur des institutions de l’État belge, une enquête fondée sur des archives judiciaires.', src: 'img/dutroux.webp', bg: '#0E1A2B', pad: '20px 40px', rib: RED, url: 'https://www.amazon.fr/dp/B0HJ6LNPKB', note: 'Bien le TOME 2 : j’ai déjà le tome 1.' },
+  { num: '05', badge: 'Abonnement 1 an', title: 'Abonnement Geneanet Premium d’un an', meta: '', desc: 'Un an de Premium pour aller plus loin dans ma généalogie : recherches plus précises, indices, sauvegarde de l’arbre.', src: 'img/geneanet.svg', bg: '#0E2A22', pad: '0', rib: GOLD, url: 'https://www.geneanet.org/premium/', note: '' }
+];
+const CARDS = [
+  { name: 'Zalando', desc: 'Mode & baskets', src: 'img/zalando.webp', url: 'https://fr.zalando.be/cheque-cadeau/' },
+  { name: 'IKEA', desc: 'Maison & déco', src: 'img/ikea.webp', url: 'https://www.ikea.com/be/fr/customer-service/shopping-at-ikea/carte-cadeau-ikea-pub6f712fb1/' },
+  { name: 'Amazon', desc: 'Le joker universel', src: 'img/amazon.webp', url: 'https://www.amazon.com.be/s?k=amazon+carte+cadeau' }
+];
+const RING = [
+  { src: ITEMS[0].src, bg: '#FFFFFF', fit: 'contain', pad: '12px', slide: 0, rib: RED, label: ITEMS[0].title },
+  { src: CARDS[0].src, bg: '#F3EDE6', fit: 'contain', pad: '10px', slide: 5, rib: RED, label: 'Carte cadeau Zalando' },
+  { src: ITEMS[1].src, bg: '#EDEDED', fit: 'cover', pad: '0', slide: 1, rib: RED, label: ITEMS[1].title },
+  { src: CARDS[1].src, bg: '#E9E4DD', fit: 'cover', pad: '0', slide: 5, rib: RED, label: 'Carte cadeau IKEA' },
+  { src: ITEMS[2].src, bg: '#D63A2F', fit: 'cover', pad: '0', slide: 2, rib: GOLD, label: ITEMS[2].title },
+  { src: CARDS[2].src, bg: '#18402F', fit: 'contain', pad: '8px', slide: 5, rib: RED, label: 'Carte cadeau Amazon' },
+  { src: ITEMS[3].src, bg: '#FFFFFF', fit: 'cover', pad: '0', slide: 3, rib: RED, label: 'Dutroux — Tome 2 (Aimé Bille)' },
+  { src: ITEMS[4].src, bg: '#0E2A22', fit: 'cover', pad: '0', slide: 4, rib: GOLD, label: 'Geneanet Premium — 1 an' }
+];
+const NS = ITEMS.length + 1;
+
+const $ = (s) => document.querySelector(s);
+const app = $('#app');
+const bow = (c, w, h) => `<svg aria-hidden="true" width="${w}" height="${h}" viewBox="0 0 34 20"><path d="M17 18 C6 2 0 8 4 14 C7 18 13 18 17 18Z M17 18 C28 2 34 8 30 14 C27 18 21 18 17 18Z" fill="${c}" stroke="#FFE7A8" stroke-width=".9"/><circle cx="17" cy="17" r="3" fill="${c}" stroke="#FFE7A8" stroke-width=".9"/></svg>`;
+const arrowUp = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const warn = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+const bellSvg = (cls) => `<svg class="bell ${cls}" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 2.5a1.5 1.5 0 0 1 1.5 1.5v.7A6 6 0 0 1 18 10.6V15l2 3H4l2-3v-4.4a6 6 0 0 1 4.5-5.9V4A1.5 1.5 0 0 1 12 2.5Z" fill="#FFC94D"/><circle cx="12" cy="20.2" r="2" fill="#D9A63A"/></svg>`;
+const ribbons = (c) => `<span class="rib-v" style="background:${c}"></span><span class="rib-h" style="background:${c}"></span><span class="bow">${bow(c, 58, 34)}</span>`;
+
+/* Garland */
+const BX = [16,48,80,112,144,176,208,240,272,304,336,368], BY = [17,24,29,30,27,21,20,26,29,29,26,19], BC = ['#E0143C','#FFC94D','#00E09E','#7FC8F8'];
+const garland = '<path d="M-5 4 Q97 40 195 10 Q293 40 395 4" stroke="#1F6B45" stroke-width="2.5" fill="none"/>' + BX.map((x, i) => `<line x1="${x}" y1="${BY[i]-8}" x2="${x}" y2="${BY[i]-4}" stroke="#2F5A3F" stroke-width="2"/><circle cx="${x}" cy="${BY[i]}" r="5" fill="${BC[i%4]}" style="animation-delay:${(i%4)*0.4}s;filter:drop-shadow(0 0 5px ${BC[i%4]})"/>`).join('');
+document.querySelectorAll('.garland').forEach((g) => { g.innerHTML = garland; });
+
+/* Countdown chip */
+function updateDays(){ const n = new Date(); let t = new Date(n.getFullYear(), 11, 24, 19); if (n > new Date(n.getFullYear(), 11, 26)) t = new Date(n.getFullYear() + 1, 11, 24, 19); const d = Math.max(0, Math.ceil((t - n) / 864e5)); document.querySelectorAll('.jd').forEach((el) => { el.textContent = d > 0 ? 'J-' + d : 'Joyeux Noël !'; }); }
+updateDays(); setInterval(updateDays, 60000);
+
+/* Carousel */
+const ringEl = $('#ring');
+ringEl.innerHTML = RING.map((r, i) => `<button class="tile" type="button" data-slide="${r.slide}" aria-label="${r.label}" style="background:${r.bg};transform:rotateY(${i*360/RING.length}deg) translateZ(225px)"><img src="${r.src}" alt="" draggable="false" style="object-fit:${r.fit};padding:${r.pad}"><span class="rv" style="background:${r.rib}"></span><span class="rh" style="background:${r.rib}"></span>${bow(r.rib, 32, 20)}</button>`).join('');
+let angle = 0, vel = -0.14, drag = null, dragged = false, front = -1;
+const frontLabel = $('#frontLabel'), stage = $('#stage');
+stage.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, a: angle, lx: e.clientX }; dragged = false; });
+stage.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 8) dragged = true; vel = (e.clientX - drag.lx) * .35; drag.lx = e.clientX; angle = drag.a + dx * .35; });
+['pointerup','pointerleave','pointercancel'].forEach((ev) => stage.addEventListener(ev, () => { drag = null; }));
+ringEl.addEventListener('click', (e) => { const b = e.target.closest('.tile'); if (!b || dragged) return; openDetail(+b.dataset.slide); });
+function spinRing(){
+  if (!drag) { vel = vel * .96 + (-0.14) * .04; angle += vel; }
+  ringEl.style.transform = 'rotateX(-8deg) rotateY(' + angle + 'deg)';
+  const N = RING.length, f = ((Math.round(-angle / (360 / N)) % N) + N) % N;
+  if (f !== front) { front = f; frontLabel.textContent = RING[f].label; }
+}
+
+/* Detail slides */
+const track = $('#track');
+track.innerHTML = ITEMS.map((it) => `<div class="slide"><a class="photo" href="${it.url}" target="_blank" rel="noopener" draggable="false" style="background:${it.bg}"><img src="${it.src}" alt="${it.title}" draggable="false" style="padding:${it.pad}">${ribbons(it.rib)}<svg class="tag" aria-hidden="true" width="72" height="104" viewBox="0 0 72 104"><line x1="36" y1="0" x2="36" y2="40" stroke="#C9B48A" stroke-width="1.6"/><path d="M22 34 H50 L62 48 V100 H10 V48 Z" fill="#F1DFB8" stroke="#C9A86A" stroke-width="1.2"/><circle cx="36" cy="45" r="4" fill="#05060A"/><text x="36" y="82" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="900" font-size="24" fill="#8C0A26">${it.num}</text></svg><span class="badge">${it.badge}</span></a><div><h2>${it.title}</h2>${it.meta ? `<p class="meta">${it.meta}</p>` : ''}<p class="desc opt">${it.desc}</p>${it.note ? `<p class="note">${warn}${it.note}</p>` : ''}</div><a class="shop tap" href="${it.url}" target="_blank" rel="noopener" draggable="false">Voir sur la boutique ${arrowUp}</a></div>`).join('')
+  + `<div class="slide planb"><svg class="stocking" aria-hidden="true" width="50" height="72" viewBox="0 0 50 72"><line x1="25" y1="0" x2="25" y2="10" stroke="#C9B48A" stroke-width="1.5"/><path d="M12 10 H36 V40 Q48 44 44 58 Q40 70 22 66 L8 62 Q2 52 12 46 Z" fill="#C8102E"/><rect x="9" y="8" width="30" height="12" rx="3" fill="#FFFFFF"/><path d="M26 34 l1.6 3.4 3.7.4-2.8 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.8-2.5 3.7-.4z" fill="#FFC94D"/></svg><p class="kick">Plan B</p><h2>Une carte cadeau, ça marche toujours.</h2><div class="line"><svg aria-hidden="true" width="100%" height="60" viewBox="0 0 350 60" preserveAspectRatio="none" style="position:absolute;top:0;left:0"><path d="M0 6 Q175 56 350 6" stroke="#C9B48A" stroke-width="2" fill="none"/></svg>`
+  + CARDS.map((c, i) => `<a class="hang" href="${c.url}" target="_blank" rel="noopener" draggable="false" aria-label="Carte cadeau ${c.name}" style="left:${['2.5%','34.5%','66.5%'][i]};top:${['10px','22px','10px'][i]};--r:${['-5deg','4deg','6deg'][i]};animation-duration:${['3.6s','4.2s','3.9s'][i]}"><span class="pin" aria-hidden="true"></span><img src="${c.src}" alt="" draggable="false"></a>`).join('')
+  + `</div>` + CARDS.map((c) => `<a class="gc tap" href="${c.url}" target="_blank" rel="noopener" draggable="false"><div><b>${c.name}</b><small>${c.desc}</small></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFC94D" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`).join('') + `</div>`;
+const slides = [...track.children];
+const dotsEl = $('#dots');
+dotsEl.innerHTML = slides.map((_, i) => `<button type="button" aria-label="${i < ITEMS.length ? 'Cadeau ' + (i + 1) : 'Cartes cadeaux'}" data-i="${i}"></button>`).join('');
+const dots = [...dotsEl.children];
+let slide = 0, picked = -1;
+function go(i){
+  slide = Math.max(0, Math.min(NS - 1, i));
+  track.style.transform = 'translateX(' + (-slide * 100 / NS) + '%)';
+  slides.forEach((s, k) => s.classList.toggle('on', k === slide));
+  dots.forEach((d, k) => d.classList.toggle('on', k === slide));
+  $('#counter').textContent = slide < ITEMS.length ? String(slide + 1).padStart(2, '0') + ' / ' + String(ITEMS.length).padStart(2, '0') : 'Plan B';
+  $('#prev').style.opacity = slide === 0 ? '.35' : '1';
+  $('#next').style.opacity = slide === NS - 1 ? '.35' : '1';
+  $('#next').classList.toggle('nudge', slide === 0);
+}
+dotsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+$('#prev').addEventListener('click', () => go(slide - 1));
+$('#next').addEventListener('click', () => go(slide + 1));
+let sx = null, sy = 0;
+const vp = $('#viewport');
+vp.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
+vp.addEventListener('pointerup', (e) => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(slide + (dx < 0 ? 1 : -1)); });
+vp.addEventListener('click', (e) => { if (Math.abs((e.clientX || 0) - (vp._lx || 0)) > 50) e.preventDefault(); });
+vp.addEventListener('pointerdown', (e) => { vp._lx = e.clientX; });
+go(0);
+
+function openDetail(i){ go(i); app.classList.add('is-detail'); history.replaceState(null, '', '#cadeau-' + (i + 1)); show(2, .7); }
+function goHome(){ closeOverlay(); app.classList.remove('is-detail'); history.replaceState(null, '', location.pathname); }
+
+/* Random pick */
+const overlay = $('#overlay'), ov = $('#ovContent');
+let phase = 'idle', at = 0, spinTimer = null;
+function picHTML(it, alt){ return `<div class="pic" style="background:${it.bg}"><img src="${it.src}" alt="${alt}" style="padding:${it.pad}">${ribbons(it.rib)}</div>`; }
+function spin(){
+  if (phase === 'shuffle') return;
+  clearTimeout(spinTimer);
+  phase = 'shuffle'; overlay.classList.add('open'); overlay.classList.remove('rev');
+  at = Math.floor(Math.random() * ITEMS.length);
+  ov.className = 'ov sh';
+  ov.innerHTML = `<p class="t">Le Père Noël mélange…</p><div class="pic" id="curPic"><img id="curImg" alt=""></div><p class="sub" id="curTitle"></p>`;
+  const img = $('#curImg'), pic = $('#curPic'), ttl = $('#curTitle');
+  const paint = () => { const it = ITEMS[at]; img.src = it.src; img.style.padding = it.pad; pic.style.background = it.bg; ttl.textContent = it.title; };
+  paint();
+  const end = 18 + Math.floor(Math.random() * 4); let k = 0;
+  const step = () => { k++; at = (at + 1) % ITEMS.length; paint();
+    if (k < end) spinTimer = setTimeout(step, 55 + k * k * .7);
+    else spinTimer = setTimeout(reveal, 350); };
+  spinTimer = setTimeout(step, 60);
+}
+function reveal(){
+  phase = 'reveal'; picked = at; overlay.classList.add('rev');
+  const it = ITEMS[picked];
+  ov.className = 'ov rv';
+  ov.innerHTML = `<button class="back tap home" type="button" data-act="home" aria-label="Retour au carrousel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Carrousel</button>`
+    + `<div class="bells">${bellSvg('')}<p>Le destin a parlé</p>${bellSvg('b2')}</div>` + picHTML(it, it.title)
+    + `<div class="wt"><p class="title">${it.title}</p>${it.meta ? `<p class="meta">${it.meta}</p>` : ''}${it.note ? `<p class="note">${warn}${it.note}</p>` : ''}</div>`
+    + `<a class="order tap" href="${it.url}" target="_blank" rel="noopener">Je commande ça</a>`
+    + `<div class="two"><button class="ghost tap" type="button" data-act="spin">Relancer</button><button class="ghost tap" type="button" data-act="see">Voir le détail</button></div>`;
+  show(12, 1.2); addGlitter(140);
+}
+function closeOverlay(){
+  clearTimeout(spinTimer); phase = 'idle'; overlay.classList.remove('open', 'rev'); ov.innerHTML = '';
+  document.querySelectorAll('.photo').forEach((p, k) => p.classList.toggle('picked', k === picked));
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'spin') spin();
+  else if (a === 'home') goHome();
+  else if (a === 'see') { const p = picked; closeOverlay(); openDetail(p); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && phase === 'reveal') closeOverlay(); });
+
+/* Fireworks, snow and glitter */
+const cv = $('#fx'), c = cv.getContext('2d');
+let W = 0, H = 0, K = 1;
+function rs(){ const d = window.devicePixelRatio || 1, b = cv.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); K = Math.min(1, W / 800) * .55 + .45; }
+rs(); window.addEventListener('resize', rs);
+let rockets = [], parts = [], glit = [];
+const flakes = Array.from({ length: 60 }, (_, i) => { const cr = i % 3 === 0; return { x: Math.random(), y: Math.random(), cr, r: cr ? Math.random() * 2 + 2.4 : Math.random() * 1.4 + .4, v: Math.random() * .0011 + .0005, w: Math.random() * 6 }; });
+const HUES = [350, 45, 145, 200, 0, 50];
+function launch(tx, ty, p){ rockets.push({ sx: tx + (Math.random() - .5) * 80, sy: H + 10, tx, ty, t: 0, hue: HUES[Math.floor(Math.random() * HUES.length)], power: (p || 1) * K }); }
+function show(n, p){ for (let i = 0; i < n; i++) setTimeout(() => launch(W * (.12 + Math.random() * .76), H * (.1 + Math.random() * .3), p || 1), i * 200 + Math.random() * 120); }
+function addGlitter(n){ for (let i = 0; i < n; i++) glit.push({ x: Math.random() * W, y: -Math.random() * H * .6, vy: 1 + Math.random() * 2.2, w: Math.random() * 6, s: 2 + Math.random() * 3, l: 55 + Math.random() * 30 }); }
+function explode(x, y, hue, p){ const n = Math.round(120 * Math.max(.6, p)), ring = Math.random() < .35;
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = ring ? 6 * p : (Math.random() * 6.5 + 1) * p;
+    parts.push({ x, y, px: x, py: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, decay: .012 + Math.random() * .012, hue: hue + Math.random() * 30 - 15, sp: Math.random() < .25 }); } }
+function frame(){
+  c.clearRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath();
+  for (const f of flakes) { f.y += f.v; f.w += .012; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } f.cx = f.x * W + Math.sin(f.w) * 10; f.cy = f.y * H; if (!f.cr) { c.moveTo(f.cx + f.r, f.cy); c.arc(f.cx, f.cy, f.r, 0, 6.283); } }
+  c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.1; c.beginPath();
+  for (const f of flakes) { if (!f.cr) continue; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3 + f.w * .4, dx = Math.cos(a) * f.r, dy = Math.sin(a) * f.r; c.moveTo(f.cx - dx, f.cy - dy); c.lineTo(f.cx + dx, f.cy + dy); } }
+  c.stroke();
+  c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  rockets = rockets.filter((r) => { r.t += 1 / 50; const e = 1 - Math.pow(1 - Math.min(r.t, 1), 3);
+    const x = r.sx + (r.tx - r.sx) * e, y = r.sy + (r.ty - r.sy) * e;
+    c.strokeStyle = 'hsla(' + r.hue + ',100%,75%,.9)'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(r.lx ?? x, (r.ly ?? y) + 6); c.lineTo(x, y); c.stroke(); r.lx = x; r.ly = y;
+    if (r.t >= 1) { explode(x, y, r.hue, r.power); return false; } return true; });
+  parts = parts.filter((p) => { p.px = p.x; p.py = p.y; p.vx *= .982; p.vy = p.vy * .982 + .05; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    if (p.life <= 0) return false;
+    const a = p.sp ? (Math.random() < .5 ? p.life : p.life * .2) : p.life;
+    c.strokeStyle = 'hsla(' + p.hue + ',100%,' + (p.sp ? 85 : 62) + '%,' + a + ')'; c.lineWidth = p.sp ? 1.4 : 2.2;
+    c.beginPath(); c.moveTo(p.px, p.py); c.lineTo(p.x, p.y); c.stroke(); return true; });
+  glit = glit.filter((g) => { g.y += g.vy; g.w += .08; if (g.y > H + 10) return false; c.fillStyle = 'hsla(45,100%,' + g.l + '%,' + (Math.random() < .3 ? .35 : .95) + ')'; c.fillRect(g.x + Math.sin(g.w) * 6, g.y, g.s, g.s * 1.6); return true; });
+  c.globalCompositeOperation = 'source-over';
+}
+function loop(){ spinRing(); frame(); requestAnimationFrame(loop); }
+loop();
+setInterval(() => { if (!app.classList.contains('is-detail') && phase === 'idle' && !document.hidden) launch(W * (.15 + Math.random() * .7), H * (.08 + Math.random() * .16), .55); }, 2600);
+setTimeout(() => show(2, .8), 900);
+
+const m = location.hash.match(/^#cadeau-(\d+)$/);
+if (m) openDetail(Math.min(NS, Math.max(1, +m[1])) - 1);
+})();
+</script>
+</body>
+</html>
